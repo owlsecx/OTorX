@@ -8,7 +8,7 @@
   <img src="https://img.shields.io/badge/Version-1.0-cyan?style=flat-square"/>
 </p>
 
-> **OTorX** — OTorX — OwlSec security tool
+> **OTorX** — Tor Privacy Suite
 
 ---
 
@@ -18,20 +18,20 @@
 
 ## 📌 Overview
 
-
-OTorX is a Tor and onion-network reconnaissance and auditing suite that routes traffic through the Tor SOCKS proxy for anonymized assessment. It checks Tor connectivity, fetches and analyses .onion services, verifies circuit isolation and inspects exit-node behaviour. It is intended strictly for authorized research on services you own or are permitted to test.
+OTorX is a Tor privacy suite for Linux that routes traffic through the local Tor service, verifies anonymity and gives you control over circuits. It checks the Tor service and SOCKS proxy, compares your real IP with the Tor exit, tests for DNS leaks, shows exit-node location and circuit path, requests new identities and lets you prefer exits in a chosen country. It can fetch pages through SOCKS5h, launch Firefox through Tor, and export a JSON privacy report, either from the interactive menu or non-interactively with --status and --report.
 
 ---
 
 ## ✨ Features
 
-
-- Tor connectivity and SOCKS-proxy verification before any task runs
-- Onion-service fetching and metadata analysis
-- Circuit-isolation checks and new-identity (NEWNYM) control
-- Exit-node inspection and anonymity validation
-- Timeout and retry handling tuned for high-latency Tor circuits
-- Offline --self-test for safe verification without a live Tor daemon
+- Tor status: full circuit and IP verification (real IP vs. exit IP)
+- Exit-node information: geo-location and circuit path
+- New Tor identity (NEWNYM) and exit-country preference through the ControlPort
+- Tor service control: start, stop and restart
+- DNS leak test to confirm lookups go through Tor
+- Bootstrap progress and bandwidth statistics
+- HTTP(S) fetch through SOCKS5h and Firefox launched through Tor
+- JSON privacy report (--report), session history and configurable settings
 
 ---
 
@@ -39,15 +39,18 @@ OTorX is a Tor and onion-network reconnaissance and auditing suite that routes t
 
 - **Linux**
 - **No Python installation needed** — runs as a standalone executable
+- Tor service (sudo apt install tor); ControlPort 9051 enabled for identity and exit-country control
+- Optional: Firefox (firefox-esr) to browse through Tor
 
 ---
 
 ## 🚀 Usage
 
-
 ```bash
 ./OTorX
-./OTorX --self-test
+./OTorX --status
+./OTorX --report
+./OTorX --version
 ./OTorX --help
 ```
 
