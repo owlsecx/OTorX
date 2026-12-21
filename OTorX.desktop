@@ -1,0 +1,13 @@
+#!/usr/bin/env xdg-open
+
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=OTorX
+GenericName=Tor Privacy Suite
+Comment=Tor traffic routing and anonymity testing — circuit control, DNS leak checks, privacy reports
+Exec=x-terminal-emulator -e bash -c "sudo /usr/bin/OTorX; read -n1 -p 'Press any key to close...'"
+Icon=/usr/share/icons/Owl.png
+Terminal=false
+Categories=ONet;
+StartupNotify=true
