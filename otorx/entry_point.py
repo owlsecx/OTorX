@@ -1,8 +1,8 @@
 
 
-from .deps import HAS_STEM, argparse, datetime, json, signal, sys
+from .deps import HAS_STEM, argparse, signal, sys
 from .config import TOOL_NAME, VERSION, _settings
-from .history import REPORT_DIR, build_privacy_report, get_bootstrap_status
+from .history import write_privacy_report, build_privacy_report, get_bootstrap_status
 from .menu import main_menu
 from .tor_core import check_tor_port, tor_is_active
 from .ui import C, color
@@ -36,17 +36,17 @@ def main(argv=None):
     parser.add_argument("--status", action="store_true",
                         help="Print Tor status and exit (non-interactive)")
     parser.add_argument("--report", action="store_true",
-                        help="Write a privacy JSON report under ~/.otorx/reports and exit")
+                        help="Write a privacy report (JSON + HTML) under ~/.otorx/reports and exit")
     args = parser.parse_args(argv)
     if args.status:
         raise SystemExit(_cli_status())
     if args.report:
         report = build_privacy_report()
-        ts = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
-        out = REPORT_DIR / f"otor_privacy_{ts}.json"
-        with open(out, "w", encoding="utf-8") as f:
-            json.dump(report, f, indent=2)
-        print(f"Report → {out}")
+        try:
+            for out in write_privacy_report(report):
+                print(f"Report → {out}")
+        except OSError as e:
+            sys.exit(f"Could not save report: {e}")
         raise SystemExit(0)
     signal.signal(signal.SIGINT,  _goodbye)
     signal.signal(signal.SIGTERM, _goodbye)

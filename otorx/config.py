@@ -4,7 +4,7 @@ from .deps import Any, Dict, Path, json
 
 # ─── CONFIG & CONSTANTS ────────────────────────────────────────────────────────
 TOOL_NAME        = "OTor"
-VERSION          = "v1.0"
+VERSION          = "v2.0.0"
 CHECK_TOR_URLS   = [
     "https://check.torproject.org/api/ip",
     "https://api.ipify.org?format=json",

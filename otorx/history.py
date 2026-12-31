@@ -1,5 +1,6 @@
 
 
+from .htmlkit import html_page, html_table
 from .deps import Any, Controller, Dict, HAS_STEM, List, Path, Signal, Tuple, datetime, json, re, requests
 from .config import TOOL_NAME, VERSION, _settings, save_config
 from .dns_leak import dns_leak_test
@@ -174,3 +175,27 @@ def build_privacy_report() -> Dict[str, Any]:
             "stream_isolation": _settings.get("stream_isolation"),
         },
     }
+
+
+def write_privacy_report(report: Dict[str, Any]) -> List[Path]:
+    """Save the report as JSON and as an HTML page."""
+    base = REPORT_DIR / f"otor_privacy_{datetime.datetime.now():%Y%m%d_%H%M%S}"
+    text = lambda v: "—" if v in (None, "") else "yes" if v is True else "no" if v is False else v
+    body = "<h2>Result</h2>\n" + html_table(("Check", "Value"), [
+        ("Tor port open", text(report["tor_port_open"])),
+        ("Traffic leaves through Tor", text(report["is_tor"])),
+        ("Exit IP", text(report["exit_ip"])), ("Real IP", text(report["real_ip"])),
+        ("Real IP hidden", text(report["ip_isolated"])),
+        ("DNS checks passed", report["dns_passed"]), ("DNS errors", report["dns_errors"]),
+        ("Preferred exit country", text(report["exit_country_pref"]))])
+    for title, part in (("Exit node", report["geo"]), ("Bootstrap", report["bootstrap"]),
+                        ("Bandwidth", report["bandwidth"]), ("Settings", report["settings"])):
+        if part:
+            body += f"<h2>{title}</h2>\n" + html_table(
+                ("Name", "Value"), [(k.replace("_", " "), text(v)) for k, v in part.items()])
+    page = html_page(TOOL_NAME, VERSION, "khaled.s.haddad · owlsec.org", "Privacy Report",
+                     [("Generated", report["generated"][:19].replace("T", " "))], body)
+    files = [base.with_suffix(".json"), base.with_suffix(".html")]
+    files[0].write_text(json.dumps(report, indent=2), encoding="utf-8")
+    files[1].write_text(page, encoding="utf-8")
+    return files

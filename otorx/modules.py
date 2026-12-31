@@ -1,5 +1,6 @@
 
 
+from .history import write_privacy_report
 from .deps import HAS_STEM, datetime, json, platform, socket, subprocess, sys, threading, time
 from .banner import banner
 from .config import _settings, save_config
@@ -692,7 +693,7 @@ def module_fetch_via_tor():
 
 
 def module_privacy_report():
-    print_header("Privacy Report", "Generate a JSON privacy verification report")
+    print_header("Privacy Report", "Generate a privacy verification report (JSON + HTML)")
     if not check_tor_port():
         warn("Tor port closed — report will reflect offline state")
     report = spinner_run("Collecting privacy signals...", build_privacy_report)
@@ -704,12 +705,9 @@ def module_privacy_report():
     row("IP isolated", color("✔ Yes", C.GREEN) if report["ip_isolated"]
         else color("✘ No / unknown", C.YELLOW))
     row("DNS checks passed", report["dns_passed"])
-    ts = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
-    out = REPORT_DIR / f"otor_privacy_{ts}.json"
     try:
-        with open(out, "w", encoding="utf-8") as f:
-            json.dump(report, f, indent=2)
-        ok(f"Report saved → {out}")
+        for out in write_privacy_report(report):
+            ok(f"Report saved → {out}")
     except OSError as e:
         err(f"Could not save report: {e}")
 

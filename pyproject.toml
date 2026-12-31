@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "otorx"
-version = "1.0"
+version = "2.0.0"
 description = "OTorX is a Tor privacy suite for Linux that routes traffic through the local Tor service, verifies anonymity and gives you control over circuits."
 readme = "README.md"
 requires-python = ">=3.8"
