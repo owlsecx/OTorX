@@ -17,7 +17,10 @@ DNS_LEAK_SERVERS = [
 ]
 TOR_PROJECT_DNS  = "https://dns.torproject.org"
 CONFIG_FILE      = Path.home() / ".otorx" / "config.json"
-CONFIG_FILE.parent.mkdir(parents=True, exist_ok=True)
+try:
+    CONFIG_FILE.parent.mkdir(parents=True, exist_ok=True)
+except OSError:
+    pass
 
 DEFAULT_SETTINGS: Dict[str, Any] = {
     "host":           "127.0.0.1",

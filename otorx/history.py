@@ -10,7 +10,10 @@ from .tor_core import check_tor_port, get_proxies, tor_is_active
 # ─── SESSION HISTORY ─────────────────────────────────────────────────────────
 SESSION_FILE = Path.home() / ".otorx" / "sessions.json"
 REPORT_DIR   = Path.home() / ".otorx" / "reports"
-REPORT_DIR.mkdir(parents=True, exist_ok=True)
+try:
+    REPORT_DIR.mkdir(parents=True, exist_ok=True)
+except OSError:
+    pass
 
 def load_sessions() -> List[Dict]:
     if SESSION_FILE.exists():
